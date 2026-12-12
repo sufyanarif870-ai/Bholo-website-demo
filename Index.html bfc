@@ -1,0 +1,1422 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFC — Bholo Food Center | بھولو فوڈ سینٹر | Karachi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Playfair Display & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#0b0908',
+              900: '#120f0d',
+              800: '#1b1613',
+              700: '#261f1a',
+            },
+            gold: {
+              300: '#f3d096',
+              400: '#e2b46b',
+              500: '#d4a359',
+              600: '#b8863b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            urdu: ['Noto Nastaliq Urdu', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0908;
+      color: #f5efe6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-urdu-clean {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      line-height: 2.1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #120f0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b2f26;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4a359;
+    }
+
+    /* Hide scrollbar for horizontal category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Glass card effect */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(27, 22, 19, 0.92), rgba(18, 15, 13, 0.96));
+      border: 1px solid rgba(212, 163, 89, 0.16);
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 163, 89, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Hero radial glow */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 163, 89, 0.18), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(185, 28, 28, 0.14), transparent 50%),
+        linear-gradient(to bottom, rgba(11, 9, 8, 0.75), rgba(11, 9, 8, 0.96)),
+        url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-espresso-950">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 right-4 sm:right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-espresso-800 border border-gold-500/50 text-amber-50 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-xs sm:max-w-sm">
+    <div class="w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </div>
+    <div class="text-sm font-medium" id="toastMsg">Item added to order</div>
+  </div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 bg-espresso-950/90 backdrop-blur-md border-b border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-espresso-950 flex flex-col items-center justify-center font-extrabold shadow-lg shadow-gold-500/20 group-hover:scale-105 transition">
+            <span class="text-sm sm:text-base leading-none tracking-tighter">BFC</span>
+            <i class="fa-solid fa-burger text-[10px] mt-0.5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-bold text-lg sm:text-xl text-amber-50 tracking-wide">BFC</span>
+              <span class="hidden md:inline-block text-xs text-gold-400 font-medium px-2 py-0.5 rounded-full bg-gold-500/10 border border-gold-500/25">Bholo Food Center</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-stone-400 font-urdu-clean leading-tight">بھولو فوڈ سینٹر • کورنگی کراچی</p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-300">
+          <a href="#home" class="hover:text-gold-400 transition">Home</a>
+          <a href="#deals" class="hover:text-gold-400 transition">Deals (18)</a>
+          <a href="#menu" class="hover:text-gold-400 transition">Full Menu</a>
+          <a href="#booking" class="hover:text-gold-400 transition">Book Table</a>
+          <a href="#reviews" class="hover:text-gold-400 transition">Reviews</a>
+          <a href="#contact" class="hover:text-gold-400 transition">Location</a>
+        </nav>
+
+        <!-- Right Controls: Language Toggle & Cart -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Mode Switcher -->
+          <div class="inline-flex rounded-xl bg-espresso-800 p-1 border border-gold-500/20 text-xs font-semibold" role="group" aria-label="Language toggle">
+            <button onclick="setLangMode('both')" id="btn-lang-both" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-gold-500 text-espresso-950 transition">EN + اردو</button>
+            <button onclick="setLangMode('en')" id="btn-lang-en" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-white transition">EN</button>
+            <button onclick="setLangMode('ur')" id="btn-lang-ur" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-white transition font-urdu-clean leading-none">اردو</button>
+          </div>
+
+          <!-- Cart Trigger Button -->
+          <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-espresso-950 font-bold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-lg shadow-gold-500/20 transition active:scale-95">
+            <i class="fa-solid fa-bag-shopping text-sm sm:text-base"></i>
+            <span class="hidden sm:inline text-sm">Order</span>
+            <span id="navCartCount" class="bg-espresso-950 text-gold-400 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg relative border-b border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Open Daily • Delivery & Takeaway in Korangi, Karachi</span>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-amber-50 tracking-tight leading-tight">
+              BFC — <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500">Bholo Food Center</span>
+            </h1>
+            <p class="font-urdu-clean text-2xl sm:text-3xl text-gold-400 font-bold">
+              بھولو فوڈ سینٹر — ذائقہ جو یاد رہے
+            </p>
+          </div>
+
+          <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Craving crispy Zinger Burgers, sizzling Karahi, smoky BBQ, cheesy Pizza, or family platters? Order directly from BFC in <strong class="text-amber-100">J Area, Korangi 5</strong> with fast WhatsApp checkout and fresh preparation.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+            <a href="#menu" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-espresso-950 font-bold px-6 py-3.5 rounded-xl shadow-xl shadow-gold-500/20 transition">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Explore Full Menu</span>
+            </a>
+            <a href="#deals" class="inline-flex items-center gap-2.5 bg-espresso-800 hover:bg-espresso-700 text-amber-50 border border-gold-500/30 font-semibold px-6 py-3.5 rounded-xl transition">
+              <i class="fa-solid fa-fire text-gold-400"></i>
+              <span>18 Hot Deals</span>
+            </a>
+            <a href="tel:03177722667" class="inline-flex items-center gap-2 text-stone-300 hover:text-gold-400 font-medium px-4 py-3 rounded-xl transition">
+              <i class="fa-solid fa-phone text-gold-400"></i>
+              <span>0317-7722667</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats / Badges -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 max-w-lg mx-auto lg:mx-0 border-t border-gold-500/15">
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-gold-400">18+</p>
+              <p class="text-xs text-stone-400">Combo Deals</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-gold-400">120+</p>
+              <p class="text-xs text-stone-400">Menu Varieties</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-gold-400">100%</p>
+              <p class="text-xs text-stone-400">Fresh & Halal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Featured Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+            <div class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              MOST POPULAR
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x500/1b1613/d4a359?text=BFC+Signature+Feast'"
+              alt="BFC Signature Burger & BBQ"
+              class="w-full h-56 sm:h-64 object-cover rounded-2xl mb-5 border border-gold-500/20"
+            />
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-gold-400 font-semibold">BFC Signature Combo</span>
+                  <h3 class="text-xl font-bold text-amber-50">Deal 01 — Zinger & Mayo Roll</h3>
+                  <p class="font-urdu-clean text-sm text-stone-300">1 زنگر برگر + 1 چکن مایو رول + فرائز + سلاد + کیچپ</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs text-stone-400 block">Only</span>
+                  <span class="text-xl font-extrabold text-gold-400">Rs. 630</span>
+                </div>
+              </div>
+              <button onclick="addDirectItem('deal-1', 'Deal 01 (Zinger + Mayo Roll)', 'ڈیل 01 (زنگر برگر + چکن مایو رول)', 630)" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-espresso-950 font-bold text-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Deal 01 to Cart — Rs. 630</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Today's Special Deals Section (Deals 01 to 18) -->
+  <section id="deals" class="py-14 sm:py-20 bg-espresso-900/60 border-b border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Value Combos & Family Platters</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-amber-50 mt-1">
+            BFC Super Deals <span class="font-urdu-clean text-2xl sm:text-3xl text-gold-400 mr-2">(اسپیشل ڈیلز)</span>
+          </h2>
+          <p class="text-stone-400 text-sm mt-1">Fast food combos (Deals 01–12) and BBQ Karahi family deals (Deals 13–18).</p>
+        </div>
+
+        <!-- Deal Filter Pills -->
+        <div class="flex items-center gap-2">
+          <button onclick="filterDeals('all')" id="deal-tab-all" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 text-espresso-950 transition">All 18 Deals</button>
+          <button onclick="filterDeals('fastfood')" id="deal-tab-fastfood" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-espresso-800 text-stone-300 border border-gold-500/20 hover:border-gold-500/50 transition">Fast Food (01–12)</button>
+          <button onclick="filterDeals('bbq')" id="deal-tab-bbq" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-espresso-800 text-stone-300 border border-gold-500/20 hover:border-gold-500/50 transition">BBQ & Desi (13–18)</button>
+        </div>
+      </div>
+
+      <!-- Deals Grid -->
+      <div id="dealsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Interactive Menu Section -->
+  <section id="menu" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
+        <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Complete Restaurant Menu</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-amber-50">
+          Explore Our Menu <span class="font-urdu-clean text-2xl sm:text-3xl text-gold-400">(مکمل مینیو)</span>
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base">
+          Search any dish in English or Urdu, choose sizes (Small / Regular / Large or Half / Full), and add straight to your WhatsApp order.
+        </p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="sticky top-16 sm:top-20 z-30 bg-espresso-950/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-gold-500/15 mb-8 space-y-3">
+        <!-- Search Input -->
+        <div class="relative max-w-xl mx-auto">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
+          <input
+            type="text"
+            id="menuSearch"
+            oninput="renderMenu()"
+            placeholder="Search Zinger, Karahi, Pizza, Tikka, Roll, Biryani or اردو..."
+            class="w-full bg-espresso-800/90 border border-gold-500/25 focus:border-gold-400 rounded-xl pl-11 pr-10 py-3 text-sm text-amber-50 placeholder-stone-400 outline-none transition"
+          />
+          <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white p-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Horizontal Scrollable Category Tabs -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Active Category Header -->
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="activeCategoryHeading" class="text-xl sm:text-2xl font-bold text-amber-50">All Menu Items</h3>
+        <span id="menuCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-espresso-800 text-gold-400 border border-gold-500/20">0 items</span>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Pizza Crust & Extra Toppings Reference Card -->
+      <div class="mt-12 glass-card rounded-2xl p-5 sm:p-6 border border-gold-500/25">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h4 class="text-lg font-bold text-gold-400 flex items-center gap-2">
+              <i class="fa-solid fa-pizza-slice"></i>
+              <span>BFC Pizza Special Crusts & Extra Toppings (پیزا کرسٹ اور ایکسٹرا ٹاپنگز)</span>
+            </h4>
+            <p class="text-xs text-stone-400">Customize your Large Pizza with stuffed crusts or extra toppings directly to your cart.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div class="bg-espresso-950/70 p-3.5 rounded-xl border border-gold-500/15 flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-amber-50">Crown Crust (Large Add-on)</p>
+              <p class="font-urdu-clean text-xs text-stone-400">کراؤن کرسٹ (لارج)</p>
+            </div>
+            <button onclick="addDirectItem('crust-crown', 'Crown Crust Add-on (Large)', 'کراؤن کرسٹ (لارج)', 200)" class="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-espresso-950 font-bold text-xs transition">+ Rs. 200</button>
+          </div>
+          <div class="bg-espresso-950/70 p-3.5 rounded-xl border border-gold-500/15 flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-amber-50">Cheese Crust (Large Add-on)</p>
+              <p class="font-urdu-clean text-xs text-stone-400">چیز کرسٹ (لارج)</p>
+            </div>
+            <button onclick="addDirectItem('crust-cheese', 'Cheese Crust Add-on (Large)', 'چیز کرسٹ (لارج)', 350)" class="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-espresso-950 font-bold text-xs transition">+ Rs. 350</button>
+          </div>
+          <div class="bg-espresso-950/70 p-3.5 rounded-xl border border-gold-500/15 flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-amber-50">Kabab Crust (Large Add-on)</p>
+              <p class="font-urdu-clean text-xs text-stone-400">کباب کرسٹ (لارج)</p>
+            </div>
+            <button onclick="addDirectItem('crust-kabab', 'Kabab Crust Add-on (Large)', 'کباب کرسٹ (لارج)', 300)" class="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-espresso-950 font-bold text-xs transition">+ Rs. 300</button>
+          </div>
+          <div class="bg-espresso-950/70 p-3.5 rounded-xl border border-gold-500/15 flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-amber-50">Extra Cheese Topping (Large)</p>
+              <p class="font-urdu-clean text-xs text-stone-400">ایکسٹرا چیز (لارج)</p>
+            </div>
+            <button onclick="addDirectItem('top-cheese-lg', 'Extra Cheese Topping (Large)', 'ایکسٹرا چیز (لارج)', 150)" class="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-espresso-950 font-bold text-xs transition">+ Rs. 150</button>
+          </div>
+          <div class="bg-espresso-950/70 p-3.5 rounded-xl border border-gold-500/15 flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-amber-50">Extra Meat Topping (Large)</p>
+              <p class="font-urdu-clean text-xs text-stone-400">ایکسٹرا میٹ (لارج)</p>
+            </div>
+            <button onclick="addDirectItem('top-meat-lg', 'Extra Meat Topping (Large)', 'ایکسٹرا میٹ (لارج)', 150)" class="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-espresso-950 font-bold text-xs transition">+ Rs. 150</button>
+          </div>
+          <div class="bg-espresso-950/70 p-3.5 rounded-xl border border-gold-500/15 flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-amber-50">Special Dip Sauce</p>
+              <p class="font-urdu-clean text-xs text-stone-400">ڈپ ساس</p>
+            </div>
+            <button onclick="addDirectItem('top-dip', 'Special Dip Sauce', 'ڈپ ساس', 100)" class="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-espresso-950 font-bold text-xs transition">+ Rs. 100</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Booking Section -->
+  <section id="booking" class="py-14 sm:py-20 bg-espresso-900/60 border-y border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Dine-In Reservation</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-amber-50">
+            Book a Table at BFC
+          </h2>
+          <p class="font-urdu-clean text-xl text-gold-400">فیملی اور دوستوں کے ساتھ ڈائن ان کے لیے ٹیبل بک کریں</p>
+          <p class="text-stone-300 text-sm leading-relaxed">
+            Planning a family dinner, birthday gathering, or BBQ night at Bholo Food Center? Reserve your table in advance and send instant confirmation to our counter on WhatsApp.
+          </p>
+          <div class="space-y-2.5 pt-2 text-sm text-stone-300">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-location-dot text-gold-400 w-5"></i>
+              <span>J Area, Korangi 5, Near Memon Institute, Karachi</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-clock text-gold-400 w-5"></i>
+              <span>Daily: 1:00 PM – 2:00 AM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa-brands fa-whatsapp text-emerald-400 w-5"></i>
+              <span>Direct Counter: 0317-7722667</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form onsubmit="submitTableBooking(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Your Name / آپ کا نام *</label>
+                <input type="text" id="bookName" required placeholder="e.g. Bilal Ahmed" class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-4 py-3 text-sm text-amber-50 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Phone Number / فون نمبر *</label>
+                <input type="tel" id="bookPhone" required placeholder="03XX-XXXXXXX" class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-4 py-3 text-sm text-amber-50 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Guests / افراد *</label>
+                <select id="bookGuests" class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-4 py-3 text-sm text-amber-50 outline-none">
+                  <option value="2 Persons">2 Persons</option>
+                  <option value="4 Persons" selected>4 Persons</option>
+                  <option value="6 Persons">6 Persons</option>
+                  <option value="8+ Family Group">8+ Family Group</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Date / تاریخ *</label>
+                <input type="date" id="bookDate" required class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-4 py-3 text-sm text-amber-50 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Time / وقت *</label>
+                <input type="time" id="bookTime" value="21:00" required class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-4 py-3 text-sm text-amber-50 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-300 mb-1.5">Seating Preference / خصوصی ہدایات</label>
+              <input type="text" id="bookNotes" placeholder="Family section, Birthday setup, or pre-order notes..." class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-4 py-3 text-sm text-amber-50 outline-none" />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-espresso-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/20 transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Confirm Table Booking on WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section id="reviews" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Korangi Foodies Love BFC</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-amber-50 mt-1">Customer Reviews</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-1 text-gold-400 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-stone-300 text-sm leading-relaxed">
+            "Best Zinger Double Decker and Chicken Malai Roll in Korangi 5! Prices are very reasonable and deals are super filling."
+          </p>
+          <div class="pt-2 border-t border-gold-500/15 flex items-center justify-between">
+            <span class="font-semibold text-amber-50 text-sm">Usman Tariq</span>
+            <span class="text-xs text-stone-400">Korangi No. 5</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-1 text-gold-400 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-stone-300 text-sm leading-relaxed">
+            "Unki Chicken White Karahi aur Malai Boti ka taste lajawab hai. Family platter (Deal 18) poori family ke liye best rehta hai."
+          </p>
+          <div class="pt-2 border-t border-gold-500/15 flex items-center justify-between">
+            <span class="font-semibold text-amber-50 text-sm">Hamza Siddiqui</span>
+            <span class="text-xs text-stone-400">Near Memon Institute</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-1 text-gold-400 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-stone-300 text-sm leading-relaxed">
+            "Crown Crust pizza and Loaded Fries always arrive hot and fresh. Ordering on WhatsApp is super fast and convenient."
+          </p>
+          <div class="pt-2 border-t border-gold-500/15 flex items-center justify-between">
+            <span class="font-semibold text-amber-50 text-sm">Ayesha Khan</span>
+            <span class="text-xs text-stone-400">Korangi Industrial Area</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location, Map & Contact Footer -->
+  <footer id="contact" class="bg-espresso-950 border-t border-gold-500/20 pt-14 pb-24 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 pb-10 border-b border-gold-500/15">
+        <!-- Brand & Address -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-espresso-950 flex items-center justify-center font-extrabold text-base">
+              BFC
+            </div>
+            <div>
+              <h3 class="font-serif text-xl font-bold text-amber-50">BFC — Bholo Food Center</h3>
+              <p class="font-urdu-clean text-sm text-gold-400">بھولو فوڈ سینٹر</p>
+            </div>
+          </div>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            Fast Food • Bar B.Q • Karahi • Chinese • Pizza • Broast • Rolls & Ice Cream. Serving fresh, hygienic & delicious food in Korangi, Karachi.
+          </p>
+          <div class="space-y-2 text-sm text-stone-300">
+            <p><i class="fa-solid fa-map-pin text-gold-400 mr-2"></i> <strong>Address:</strong> J Area, Korangi 5, Near Memon Institute, Karachi</p>
+            <p><i class="fa-solid fa-phone text-gold-400 mr-2"></i> <strong>Order Hotline:</strong> <a href="tel:03177722667" class="text-gold-400 hover:underline">0317-7722667</a></p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://wa.me/923177722667" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Chat on WhatsApp</span>
+            </a>
+            <a href="tel:03177722667" class="inline-flex items-center gap-2 bg-espresso-800 hover:bg-espresso-700 text-amber-50 border border-gold-500/25 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call Now</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Google Map Embed -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden border border-gold-500/25 h-64 sm:h-72 bg-espresso-800">
+            <iframe
+              title="BFC Bholo Food Center Location Korangi 5 Karachi"
+              src="https://maps.google.com/maps?q=Memon%20Institute%20Korangi%205%20Karachi&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+        <p>© 2026 BFC — Bholo Food Center (J Area, Korangi 5, Karachi). All Rights Reserved.</p>
+        <p>Cash on Delivery & Takeaway Available</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Cart Bar -->
+  <div id="mobileCartBar" class="fixed bottom-3 left-3 right-3 z-40 sm:hidden transform translate-y-24 transition-transform duration-300">
+    <button onclick="toggleCart(true)" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 text-espresso-950 font-extrabold px-4 py-3.5 rounded-2xl shadow-2xl flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span id="mobileBarCount" class="bg-espresso-950 text-gold-400 text-xs font-extrabold px-2.5 py-1 rounded-lg">0</span>
+        <span class="text-sm">View Your Order</span>
+      </div>
+      <span id="mobileBarTotal" class="text-base">Rs. 0</span>
+    </button>
+  </div>
+
+  <!-- Slide-Over Shopping Cart & WhatsApp Checkout Drawer -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+    <!-- Drawer Panel -->
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-espresso-900 border-l border-gold-500/25 flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="p-4 sm:p-5 border-b border-gold-500/15 flex items-center justify-between bg-espresso-950">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-amber-50">Your Order Cart</h3>
+          <p class="text-xs text-gold-400">BFC — Bholo Food Center (0317-7722667)</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-espresso-800 text-stone-300 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Cart Items + Checkout Form Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <!-- Empty State -->
+        <div id="cartEmptyState" class="text-center py-12 space-y-3">
+          <div class="w-16 h-16 rounded-full bg-espresso-800 text-gold-400 flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <p class="font-semibold text-amber-50">Your cart is empty</p>
+          <p class="text-xs text-stone-400">Add burgers, deals, karahi, or BBQ items from the menu to place an order.</p>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Checkout Form (Shown when cart has items) -->
+        <div id="checkoutFormSection" class="hidden pt-4 border-t border-gold-500/20 space-y-3.5">
+          <h4 class="text-sm font-bold text-gold-400 uppercase tracking-wider">Delivery & Customer Details</h4>
+
+          <!-- Order Type Toggle -->
+          <div class="grid grid-cols-2 gap-2 bg-espresso-950 p-1 rounded-xl border border-gold-500/20">
+            <button type="button" onclick="setOrderType('Home Delivery')" id="type-delivery" class="py-2 rounded-lg text-xs font-bold bg-gold-500 text-espresso-950 transition">
+              <i class="fa-solid fa-motorcycle mr-1"></i> Home Delivery
+            </button>
+            <button type="button" onclick="setOrderType('Takeaway')" id="type-takeaway" class="py-2 rounded-lg text-xs font-bold text-stone-300 transition">
+              <i class="fa-solid fa-bag-shopping mr-1"></i> Takeaway
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1">Full Name / نام *</label>
+            <input type="text" id="custName" placeholder="Enter your name" class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-sm text-amber-50 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1">Mobile Number / موبائل نمبر *</label>
+            <input type="tel" id="custPhone" placeholder="03XX-XXXXXXX" class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-sm text-amber-50 outline-none" />
+          </div>
+
+          <div id="addressFieldWrapper">
+            <label class="block text-xs text-stone-300 mb-1">Delivery Address (Korangi / Karachi) *</label>
+            <textarea id="custAddress" rows="2" placeholder="House #, Street, Sector / Area near Korangi..." class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2 text-sm text-amber-50 outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1">Special Instructions (Optional)</label>
+            <input type="text" id="custNotes" placeholder="Extra spicy, extra raita, call on arrival..." class="w-full bg-espresso-950 border border-gold-500/25 focus:border-gold-400 rounded-xl px-3.5 py-2 text-sm text-amber-50 outline-none" />
+          </div>
+
+          <div class="bg-espresso-950/90 p-3 rounded-xl border border-gold-500/15 flex items-center justify-between text-xs">
+            <span class="text-stone-400">Payment Method:</span>
+            <span class="font-bold text-emerald-400"><i class="fa-solid fa-money-bill-wave mr-1"></i> Cash on Delivery (COD)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Footer Summary & Submit -->
+      <div id="cartFooter" class="hidden p-4 sm:p-5 bg-espresso-950 border-t border-gold-500/20 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-stone-400">Subtotal (<span id="footerItemCount">0</span> items)</span>
+          <span id="cartSubtotal" class="text-lg font-extrabold text-gold-400">Rs. 0</span>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Place Order on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Receipt Confirmation Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeReceiptModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative bg-espresso-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-amber-50">Order Ready on WhatsApp!</h3>
+        <p class="text-xs text-stone-400">Your itemized receipt has been formatted for BFC (0317-7722667).</p>
+      </div>
+
+      <pre id="receiptPreviewText" class="bg-espresso-950 border border-gold-500/20 rounded-xl p-3.5 text-xs text-stone-200 whitespace-pre-wrap max-h-56 overflow-y-auto font-sans leading-relaxed"></pre>
+
+      <div class="flex gap-2.5">
+        <a id="reopenWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm text-center">
+          <i class="fa-brands fa-whatsapp mr-1"></i> Open WhatsApp Again
+        </a>
+        <button onclick="closeReceiptModal()" class="px-4 py-3 rounded-xl bg-espresso-800 hover:bg-espresso-700 text-stone-200 font-semibold text-xs sm:text-sm">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Complete Bilingual Menu Dataset -->
+  <script>
+    // ==========================================
+    // 1. COMPLETE BFC DEALS DATA (DEALS 01 - 18)
+    // ==========================================
+    const BFC_DEALS = [
+      { id: 'deal-01', code: 'DEAL 01', type: 'fastfood', price: 630, en: '1 Zinger Burger, 1 Chicken Mayo Roll, Fries, Salad, Ketchup', ur: '1 زنگر برگر، 1 چکن مایو رول، فرائز، سلاد، کیچپ' },
+      { id: 'deal-02', code: 'DEAL 02', type: 'fastfood', price: 680, en: '1 BBQ Sandwich, 1 Chicken Juicy Roll, Fries, Salad, Ketchup', ur: '1 باربی کیو سینڈوچ، 1 چکن جوسی رول، فرائز، سلاد، کیچپ' },
+      { id: 'deal-03', code: 'DEAL 03', type: 'fastfood', price: 600, en: '1 Crispy Sandwich, 1 Chicken Roll, Fries, Salad, Ketchup', ur: '1 کرسپی سینڈوچ، 1 چکن رول، فرائز، سلاد، کیچپ' },
+      { id: 'deal-04', code: 'DEAL 04', type: 'fastfood', price: 630, en: '1 Club Sandwich, 1 Beef Roll, Fries, Salad, Ketchup', ur: '1 کلب سینڈوچ، 1 بیف رول، فرائز، سلاد، کیچپ' },
+      { id: 'deal-05', code: 'DEAL 05', type: 'fastfood', price: 700, en: '1 Chest Broast, 1 Crispy Roll, Fries, Salad, Ketchup', ur: '1 چیسٹ بروسٹ، 1 کرسپی رول، فرائز، سلاد، کیچپ' },
+      { id: 'deal-06', code: 'DEAL 06', type: 'fastfood', price: 530, en: '1 Chicken Burger, 1 Malai Roll, Fries, Salad, Ketchup', ur: '1 چکن برگر، 1 ملائی رول، فرائز، سلاد، کیچپ' },
+      { id: 'deal-07', code: 'DEAL 07', type: 'fastfood', price: 480, en: '1 Beef Burger, 1 Pc Drumstick, Fries, Salad, Ketchup', ur: '1 بیف برگر، 1 پیس ڈرم اسٹک، فرائز، سلاد، کیچپ' },
+      { id: 'deal-08', code: 'DEAL 08', type: 'fastfood', price: 1200, en: '2 Zinger Burgers, 2 Chicken Reshmi Rolls, Fries, Salad, Ketchup', ur: '2 زنگر برگر، 2 چکن ریشمی رول، فرائز، سلاد، کیچپ' },
+      { id: 'deal-09', code: 'DEAL 09', type: 'fastfood', price: 900, en: '1 Chest Broast, 1 Club Sandwich, Fries, Salad, Ketchup', ur: '1 چیسٹ بروسٹ، 1 کلب سینڈوچ، فرائز، سلاد، کیچپ' },
+      { id: 'deal-10', code: 'DEAL 10', type: 'fastfood', price: 1600, en: '1 Zinger Burger, 1 BBQ Club Sandwich, 1 Beef Burger, 1 Chicken Burger, 1L Cold Drink, Fries, Salad, Ketchup', ur: '1 زنگر برگر، 1 باربی کیو کلب سینڈوچ، 1 بیف برگر، 1 چکن برگر، 1 لیٹر کولڈ ڈرنک، فرائز، سلاد، کیچپ' },
+      { id: 'deal-11', code: 'DEAL 11', type: 'fastfood', price: 1900, en: '2 Zinger Burgers, 2 Chest Broasts, 1L Cold Drink', ur: '2 زنگر برگر، 2 چیسٹ بروسٹ، 1 لیٹر کولڈ ڈرنک' },
+      { id: 'deal-12', code: 'DEAL 12', type: 'fastfood', price: 3200, en: '1 Full Broast, 4 Zinger Burgers, 1.5L Cold Drink, Fries, Salad, Ketchup', ur: '1 فل بروسٹ، 4 زنگر برگر، 1.5 لیٹر کولڈ ڈرنک، فرائز، سلاد، کیچپ' },
+      { id: 'deal-13', code: 'DEAL 13', type: 'bbq', price: 900, en: 'Tikka Leg, 1 Plate Reshmi Kabab, 2 Chapati / 1 Paratha, Salad, Raita', ur: 'تکہ لیگ، 1 پلیٹ ریشمی کباب، 2 چپاتی / 1 پراٹھا، سلاد، رائتہ' },
+      { id: 'deal-14', code: 'DEAL 14', type: 'bbq', price: 930, en: '1 Malai Boti, 1 Beef Boti Plate, 2 Chapati / 2 Paratha, Salad, Raita', ur: '1 ملائی بوٹی، 1 بیف بوٹی پلیٹ، 2 چپاتی / 2 پراٹھا، سلاد، رائتہ' },
+      { id: 'deal-15', code: 'DEAL 15', type: 'bbq', price: 990, en: '1 Malai Tikka Leg, 1 Plate Beef Seekh Kabab, 2 Paratha / 3 Chapati, Salad, Raita', ur: '1 ملائی تکہ لیگ، 1 پلیٹ بیف سیخ کباب، 2 پراٹھے / 3 چپاتی، سلاد، رائتہ' },
+      { id: 'deal-16', code: 'DEAL 16', type: 'bbq', price: 1400, en: '1 Bihari Tikka Leg, 1 Plate Gola Kabab, 1 Plate Chicken Boti, 2 Paratha / 4 Chapati, Salad, Raita', ur: '1 بہاری تکہ لیگ، 1 پلیٹ گولا کباب، 1 پلیٹ چکن بوٹی، 2 پراٹھے / 4 چپاتی، سلاد، رائتہ' },
+      { id: 'deal-17', code: 'DEAL 17', type: 'bbq', price: 1100, en: '1 Plate Turkish Kabab, 1 Plate Gola Kabab, 1 Paratha / 2 Chapati, Salad, Raita', ur: '1 پلیٹ ترکش کباب، 1 پلیٹ گولا کباب، 1 پراٹھا / 2 چپاتی، سلاد، رائتہ' },
+      { id: 'deal-18', code: 'DEAL 18', type: 'bbq', price: 1800, en: '1 Plate Malai Boti, 1 Plate Reshmi Kabab, 1 Plate Beef Seekh Kabab, 1 Plate Beef Boti, 6 Chapati / 3 Paratha, Salad, Raita', ur: '1 پلیٹ ملائی بوٹی، 1 پلیٹ ریشمی کباب، 1 پلیٹ بیف سیخ کباب، 1 پلیٹ بیف بوٹی، 6 چپاتی / 3 پراٹھا، سلاد، رائتہ' }
+    ];
+
+    // ==========================================
+    // 2. COMPLETE BFC MENU CATEGORIES & ITEMS
+    // ==========================================
+    const MENU_CATEGORIES = [
+      { id: 'all', en: 'All Items', ur: 'تمام آئٹمز' },
+      { id: 'burgers', en: 'Burgers', ur: 'برگر' },
+      { id: 'special', en: 'Special Burgers & Items', ur: 'اسپیشل برگر اور آئٹمز' },
+      { id: 'sandwiches', en: 'Sandwiches', ur: 'سینڈوچ' },
+      { id: 'broast', en: 'Broast & Drumsticks', ur: 'بروسٹ اور ڈرم اسٹک' },
+      { id: 'pizza', en: 'Pizza & Pasta', ur: 'پیزا اور پاستا' },
+      { id: 'chinese', en: 'Chinese & Platters', ur: 'چائنیز اور پلیٹرز' },
+      { id: 'karahi', en: 'Karahi & Handi', ur: 'کڑاہی اور ہانڈی' },
+      { id: 'bbq', en: 'BBQ & Chapli Kabab', ur: 'باربی کیو اور کباب' },
+      { id: 'fry', en: 'Fry Items & Tandoor', ur: 'فرائی آئٹم اور تندور' },
+      { id: 'rolls', en: 'Rolls & Fries', ur: 'رول اور فرائز' },
+      { id: 'rice_sweets', en: 'Biryani, Chai & Ice Cream', ur: 'بریانی، چائے اور آئس کریم' }
+    ];
+
+    const MENU_ITEMS = [
+      // BURGERS
+      { id: 'b-1', cat: 'burgers', en: 'Zinger Burger', ur: 'زنگر برگر', price: 480 },
+      { id: 'b-2', cat: 'burgers', en: 'Zinger Cheese Burger', ur: 'زنگر چیز برگر', price: 520 },
+      { id: 'b-3', cat: 'burgers', en: 'Zinger Double Cheese Burger', ur: 'زنگر ڈبل چیز برگر', price: 530 },
+      { id: 'b-4', cat: 'burgers', en: 'Zinger 1000', ur: 'زنگر 1000', price: 520 },
+      { id: 'b-5', cat: 'burgers', en: 'Zinger 1000 Cheese', ur: 'زنگر 1000 چیز', price: 560 },
+      { id: 'b-6', cat: 'burgers', en: 'Zinger Pizza Burger', ur: 'زنگر پیزا برگر', price: 560 },
+      { id: 'b-7', cat: 'burgers', en: 'Zinger Double Decker Burger', ur: 'زنگر ڈبل ڈیکر برگر', price: 540 },
+      { id: 'b-8', cat: 'burgers', en: 'Zinger Double Decker Cheese Burger', ur: 'زنگر ڈبل ڈیکر چیز برگر', price: 700 },
+      { id: 'b-9', cat: 'burgers', en: 'Chicken Burger', ur: 'چکن برگر', price: 360 },
+      { id: 'b-10', cat: 'burgers', en: 'Chicken Cheese Burger', ur: 'چکن چیز برگر', price: 420 },
+      { id: 'b-11', cat: 'burgers', en: 'Chicken Double Decker Burger', ur: 'چکن ڈبل ڈیکر برگر', price: 520 },
+      { id: 'b-12', cat: 'burgers', en: 'Chicken Double Decker Cheese Burger', ur: 'چکن ڈبل ڈیکر چیز برگر', price: 560 },
+      { id: 'b-13', cat: 'burgers', en: 'Beef Burger', ur: 'بیف برگر', price: 370 },
+      { id: 'b-14', cat: 'burgers', en: 'Beef Cheese Burger', ur: 'بیف چیز برگر', price: 420 },
+      { id: 'b-15', cat: 'burgers', en: 'Beef Double Decker Burger', ur: 'بیف ڈبل ڈیکر برگر', price: 540 },
+      { id: 'b-16', cat: 'burgers', en: 'Beef Double Decker Cheese Burger', ur: 'بیف ڈبل ڈیکر چیز برگر', price: 560 },
+      { id: 'b-17', cat: 'burgers', en: 'Beef Classic Burger', ur: 'بیف کلاسک برگر', price: 420 },
+      { id: 'b-18', cat: 'burgers', en: 'Beef Classic Cheese Burger', ur: 'بیف کلاسک چیز برگر', price: 460 },
+
+      // SPECIAL BURGERS & ITEMS
+      { id: 'sp-1', cat: 'special', en: 'Chicken Steak Burger', ur: 'چکن اسٹیک برگر', price: 460 },
+      { id: 'sp-2', cat: 'special', en: 'Chicken Steak Cheese Burger', ur: 'چکن اسٹیک چیز برگر', price: 520 },
+      { id: 'sp-3', cat: 'special', en: 'Chatkhara Burger', ur: 'چٹخارہ برگر', price: 520 },
+      { id: 'sp-4', cat: 'special', en: 'Chatkhara Cheese Burger', ur: 'چٹخارہ چیز برگر', price: 560 },
+      { id: 'sp-5', cat: 'special', en: 'Malai Tikka Sub Burger', ur: 'ملائی تکہ سب برگر', price: 420 },
+      { id: 'sp-6', cat: 'special', en: 'BBQ Sub Tikka Burger', ur: 'باربی کیو سب تکہ برگر', price: 420 },
+      { id: 'sp-7', cat: 'special', en: 'Chicken Fajita Burger', ur: 'چکن فجیتا برگر', price: 420 },
+      { id: 'sp-8', cat: 'special', en: 'Zinger Lava Burger', ur: 'زنگر لاوا برگر', price: 600 },
+      { id: 'sp-9', cat: 'special', en: '91 Signature Burger', ur: '91 سگنیچر برگر', price: 600 },
+      { id: 'sp-10', cat: 'special', en: 'Junior Burger', ur: 'جونیئر برگر', price: 320 },
+      { id: 'sp-11', cat: 'special', en: 'Creamy Sandwich', ur: 'کریمی سینڈوچ', price: 480 },
+      { id: 'sp-12', cat: 'special', en: 'Shawarma Roll', ur: 'شوارما رول', price: 280 },
+
+      // SANDWICHES
+      { id: 'sw-1', cat: 'sandwiches', en: 'Club Sandwich', ur: 'کلب سینڈوچ', price: 430 },
+      { id: 'sw-2', cat: 'sandwiches', en: 'Chicken Sandwich', ur: 'چکن سینڈوچ', price: 360 },
+      { id: 'sw-3', cat: 'sandwiches', en: 'Chicken Calzone', ur: 'چکن کالزون', price: 560 },
+      { id: 'sw-4', cat: 'sandwiches', en: 'Club Sandwich Cheese', ur: 'کلب سینڈوچ چیز', price: 460 },
+      { id: 'sw-5', cat: 'sandwiches', en: 'Crispy Sandwich', ur: 'کرسپی سینڈوچ', price: 470 },
+      { id: 'sw-6', cat: 'sandwiches', en: 'BBQ Sandwich', ur: 'باربی کیو سینڈوچ', price: 540 },
+      { id: 'sw-7', cat: 'sandwiches', en: 'BBQ Club Sandwich', ur: 'باربی کیو کلب سینڈوچ', price: 560 },
+      { id: 'sw-8', cat: 'sandwiches', en: 'Malai Sandwich', ur: 'ملائی سینڈوچ', price: 420 },
+      { id: 'sw-9', cat: 'sandwiches', en: 'Malai Club Sandwich', ur: 'ملائی کلب سینڈوچ', price: 520 },
+      { id: 'sw-10', cat: 'sandwiches', en: 'Malai Club Cheese Sandwich', ur: 'ملائی کلب چیز سینڈوچ', price: 540 },
+      { id: 'sw-11', cat: 'sandwiches', en: 'Crispy Club Sandwich', ur: 'کرسپی کلب سینڈوچ', price: 520 },
+      { id: 'sw-12', cat: 'sandwiches', en: 'Special Pizza Sandwich', ur: 'اسپیشل پیزا سینڈوچ', price: 620 },
+      { id: 'sw-13', cat: 'sandwiches', en: 'Creamy Sandwich Platter', ur: 'کریمی سینڈوچ پلیٹر', price: 500 },
+
+      // BROAST & DRUMSTICKS
+      { id: 'br-1', cat: 'broast', en: 'Full Broast', ur: 'فل بروسٹ', price: 1900 },
+      { id: 'br-2', cat: 'broast', en: 'Half Broast', ur: 'ہاف بروسٹ', price: 950 },
+      { id: 'br-3', cat: 'broast', en: 'Quarter Broast (Chest)', ur: 'کوارٹر بروسٹ (چیسٹ)', price: 480 },
+      { id: 'br-4', cat: 'broast', en: 'Quarter Broast (Leg)', ur: 'کوارٹر بروسٹ (لیگ)', price: 400 },
+      { id: 'br-5', cat: 'broast', en: 'Mayo Garlic Broast (Chest)', ur: 'مایو گارلک بروسٹ (چیسٹ)', price: 520 },
+      { id: 'br-6', cat: 'broast', en: 'Mayo Garlic Broast (Leg)', ur: 'مایو گارلک بروسٹ (لیگ)', price: 570 },
+      { id: 'br-7', cat: 'broast', en: 'Masala Quarter Broast (Chest)', ur: 'مصالحہ کوارٹر بروسٹ (چیسٹ)', price: 520 },
+      { id: 'br-8', cat: 'broast', en: 'Masala Quarter Broast (Leg)', ur: 'مصالحہ کوارٹر بروسٹ (لیگ)', price: 420 },
+      { id: 'br-9', cat: 'broast', en: 'Mayo Masala Quarter (Chest)', ur: 'مایو مصالحہ کوارٹر (چیسٹ)', price: 520 },
+      { id: 'br-10', cat: 'broast', en: 'Mayo Masala Quarter (Leg)', ur: 'مایو مصالحہ کوارٹر (لیگ)', price: 470 },
+      { id: 'br-11', cat: 'broast', en: 'Lava Broast', ur: 'لاوا بروسٹ', price: 740 },
+      { id: 'br-12', cat: 'broast', en: 'Pizza Broast', ur: 'پیزا بروسٹ', price: 620 },
+      { id: 'br-13', cat: 'broast', en: 'Crispy Drumstick (4 Pcs)', ur: 'کرسپی ڈرم اسٹک (4 پیس)', price: 550 },
+      { id: 'br-14', cat: 'broast', en: 'Masala Drumstick (4 Pcs)', ur: 'مصالحہ ڈرم اسٹک (4 پیس)', price: 570 },
+      { id: 'br-15', cat: 'broast', en: 'Crispy Wings (4 Pcs)', ur: 'کرسپی ونگز (4 پیس)', price: 500 },
+      { id: 'br-16', cat: 'broast', en: 'Masala Wings (4 Pcs)', ur: 'مصالحہ ونگز (4 پیس)', price: 520 },
+      { id: 'br-17', cat: 'broast', en: 'Mayo Masala Wings (4 Pcs)', ur: 'مایو مصالحہ ونگز (4 پیس)', price: 560 },
+      { id: 'br-18', cat: 'broast', en: 'Mayo Masala Wings & Drumstick (4 Pcs)', ur: 'مایو مصالحہ ونگز و ڈرم اسٹک (4 پیس)', price: 600 },
+      { id: 'br-19', cat: 'broast', en: 'Chicken Nuggets (4 Pcs)', ur: 'چکن نگٹس (4 پیس)', price: 400 },
+      { id: 'br-20', cat: 'broast', en: 'Dynamite Chicken (6 Pcs)', ur: 'ڈائنامائٹ چکن (6 پیس)', price: 380 },
+      { id: 'br-21', cat: 'broast', en: 'Chicken Popcorn (8 Pcs)', ur: 'چکن پاپ کارن (8 پیس)', price: 420 },
+
+      // PIZZA & PASTA (With Small 400 / Regular 700 / Large 1000 variants)
+      { id: 'pz-1', cat: 'pizza', en: 'Chicken Tikka Pizza', ur: 'چکن تکہ پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-2', cat: 'pizza', en: 'Chicken Fajita Pizza', ur: 'چکن فجیتا پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-3', cat: 'pizza', en: 'Fajita Sensation Pizza', ur: 'فجیتا سینسیشن پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-4', cat: 'pizza', en: 'Malai Boti Pizza', ur: 'ملائی بوٹی پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-5', cat: 'pizza', en: 'Afghani Boti Pizza', ur: 'افغانی بوٹی پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-6', cat: 'pizza', en: 'Tandoori Hot Pizza', ur: 'تندوری ہاٹ پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-7', cat: 'pizza', en: 'Spicy Italian Pizza', ur: 'اسپائسی اٹالین پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-8', cat: 'pizza', en: 'Hot n Spicy Pizza', ur: 'ہاٹ اینڈ اسپائسی پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-9', cat: 'pizza', en: 'Cheesy Lover Pizza', ur: 'چیزی لور پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-10', cat: 'pizza', en: 'Cheese Pepperoni Pizza', ur: 'چیز پیپرونی پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-11', cat: 'pizza', en: 'Chicken Mughlai Pizza', ur: 'چکن مغلائی پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-12', cat: 'pizza', en: 'Chicken Paritika Pizza', ur: 'چکن پری تکہ پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'pz-13', cat: 'pizza', en: 'Chicken Creamy Garlic Pizza', ur: 'چکن کریمی گارلک پیزا', variants: [{ label: 'Small', price: 400 }, { label: 'Regular', price: 700 }, { label: 'Large', price: 1000 }] },
+      { id: 'ps-1', cat: 'pizza', en: 'Chicken Pasta', ur: 'چکن پاستا', variants: [{ label: 'Regular', price: 300 }, { label: 'Large', price: 500 }] },
+      { id: 'ps-2', cat: 'pizza', en: 'Creamy Garlic Pasta', ur: 'کریمی گارلک پاستا', variants: [{ label: 'Regular', price: 300 }, { label: 'Large', price: 500 }] },
+
+      // CHINESE & PLATTERS
+      { id: 'ch-1', cat: 'chinese', en: 'BBQ Shashlik With Rice', ur: 'باربی کیو شاشلک ود رائس', price: 480 },
+      { id: 'ch-2', cat: 'chinese', en: 'Chicken Shashlik With Rice', ur: 'چکن شاشلک ود رائس', price: 440 },
+      { id: 'ch-3', cat: 'chinese', en: 'White Chicken Shashlik With Rice', ur: 'وائٹ چکن شاشلک ود رائس', price: 400 },
+      { id: 'ch-4', cat: 'chinese', en: 'Chicken Manchurian With Rice', ur: 'چکن منچورین ود رائس', price: 480 },
+      { id: 'ch-5', cat: 'chinese', en: 'Chicken Chilli Dry With Rice', ur: 'چکن چلی ڈرائی ود رائس', price: 520 },
+      { id: 'ch-6', cat: 'chinese', en: 'Beef Chilli With Rice', ur: 'بیف چلی ود رائس', price: 520 },
+      { id: 'ch-7', cat: 'chinese', en: 'Jalfrezi With Rice', ur: 'جلفریزی ود رائس', price: 430 },
+      { id: 'ch-8', cat: 'chinese', en: 'Chicken Chowmein', ur: 'چکن چاؤمین', price: 400 },
+      { id: 'ch-9', cat: 'chinese', en: 'Beef Chowmein', ur: 'بیف چاؤمین', price: 420 },
+      { id: 'ch-10', cat: 'chinese', en: 'Vegetable Chowmein', ur: 'ویجیٹیبل چاؤمین', price: 350 },
+      { id: 'ch-11', cat: 'chinese', en: 'Singapori Rice', ur: 'سنگاپوری رائس', price: 480 },
+      { id: 'ch-12', cat: 'chinese', en: 'BBQ Masala Rice', ur: 'باربی کیو مصالحہ رائس', price: 370 },
+      { id: 'ch-13', cat: 'chinese', en: 'Chicken Fried Rice', ur: 'چکن فرائیڈ رائس', price: 280 },
+      { id: 'ch-14', cat: 'chinese', en: 'Egg Fried Rice', ur: 'ایگ فرائیڈ رائس', price: 280 },
+      { id: 'ch-15', cat: 'chinese', en: 'Chinese Platter', ur: 'چائنیز پلیٹر', price: 890 },
+      { id: 'ch-16', cat: 'chinese', en: 'BBQ Platter Large', ur: 'باربی کیو پلیٹر لارج', price: 2800 },
+
+      // KARAHI & HANDI
+      { id: 'kr-1', cat: 'karahi', en: 'Chicken Karahi', ur: 'چکن کڑاہی', variants: [{ label: 'Half', price: 1200 }, { label: 'Full', price: 2200 }] },
+      { id: 'kr-2', cat: 'karahi', en: 'Chicken White Karahi', ur: 'چکن وائٹ کڑاہی', variants: [{ label: 'Half', price: 1300 }, { label: 'Full', price: 2400 }] },
+      { id: 'kr-3', cat: 'karahi', en: 'Balochi Karahi', ur: 'بلوچی کڑاہی', variants: [{ label: 'Half', price: 1200 }, { label: 'Full', price: 2200 }] },
+      { id: 'kr-4', cat: 'karahi', en: 'Charsi Karahi', ur: 'چرسی کڑاہی', variants: [{ label: 'Half', price: 1200 }, { label: 'Full', price: 2200 }] },
+      { id: 'kr-5', cat: 'karahi', en: 'Mutton Shahi Karahi', ur: 'مٹن شاہی کڑاہی', variants: [{ label: 'Half', price: 1800 }, { label: 'Full', price: 3400 }] },
+      { id: 'kr-6', cat: 'karahi', en: 'Mutton Shahi White Karahi', ur: 'مٹن شاہی وائٹ کڑاہی', variants: [{ label: 'Half', price: 1800 }, { label: 'Full', price: 3600 }] },
+      { id: 'kr-7', cat: 'karahi', en: 'Beef Shahi Karahi', ur: 'بیف شاہی کڑاہی', variants: [{ label: 'Half', price: 1300 }, { label: 'Full', price: 2400 }] },
+      { id: 'kr-8', cat: 'karahi', en: 'Balochi Chanp', ur: 'بلوچی چانپ', variants: [{ label: 'Half', price: 1700 }, { label: 'Full', price: 3200 }] },
+      { id: 'kr-9', cat: 'karahi', en: 'Chicken Boneless Handi', ur: 'چکن بون لیس ہانڈی', variants: [{ label: 'Half', price: 1300 }, { label: 'Full', price: 2600 }] },
+      { id: 'kr-10', cat: 'karahi', en: 'Mutton Handi', ur: 'مٹن ہانڈی', variants: [{ label: 'Half', price: 1900 }, { label: 'Full', price: 3600 }] },
+      { id: 'kr-11', cat: 'karahi', en: 'Karahi Qeema', ur: 'کڑاہی قیمہ', price: 450 },
+      { id: 'kr-12', cat: 'karahi', en: 'Daal Makhni Chana', ur: 'دال مکھنی چنا', price: 350 },
+      { id: 'kr-13', cat: 'karahi', en: 'Daal Makhni Mash', ur: 'دال مکھنی ماش', price: 350 },
+
+      // BBQ & CHAPLI KABAB
+      { id: 'bbq-1', cat: 'bbq', en: 'Chicken Tikka (Chest)', ur: 'چکن تکہ (چیسٹ)', price: 480 },
+      { id: 'bbq-2', cat: 'bbq', en: 'Chicken Tikka (Leg)', ur: 'چکن تکہ (لیگ)', price: 420 },
+      { id: 'bbq-3', cat: 'bbq', en: 'Tawa Chicken Tikka (Chest)', ur: 'توا چکن تکہ (چیسٹ)', price: 580 },
+      { id: 'bbq-4', cat: 'bbq', en: 'Tawa Chicken Tikka (Leg)', ur: 'توا چکن تکہ (لیگ)', price: 500 },
+      { id: 'bbq-5', cat: 'bbq', en: 'Bihari Tikka (Chest)', ur: 'بہاری تکہ (چیسٹ)', price: 520 },
+      { id: 'bbq-6', cat: 'bbq', en: 'Bihari Tikka (Leg)', ur: 'بہاری تکہ (لیگ)', price: 480 },
+      { id: 'bbq-7', cat: 'bbq', en: 'Malai Tikka (Chest)', ur: 'ملائی تکہ (چیسٹ)', price: 520 },
+      { id: 'bbq-8', cat: 'bbq', en: 'Malai Tikka (Leg)', ur: 'ملائی تکہ (لیگ)', price: 480 },
+      { id: 'bbq-9', cat: 'bbq', en: 'Green Tikka (Chest)', ur: 'گرین تکہ (چیسٹ)', price: 520 },
+      { id: 'bbq-10', cat: 'bbq', en: 'Green Tikka (Leg)', ur: 'گرین تکہ (لیگ)', price: 480 },
+      { id: 'bbq-11', cat: 'bbq', en: 'Balochi Tikka (Chest)', ur: 'بلوچی تکہ (چیسٹ)', price: 560 },
+      { id: 'bbq-12', cat: 'bbq', en: 'Balochi Tikka (Leg)', ur: 'بلوچی تکہ (لیگ)', price: 500 },
+      { id: 'bbq-13', cat: 'bbq', en: 'Chicken Boti Plate', ur: 'چکن بوٹی پلیٹ', price: 430 },
+      { id: 'bbq-14', cat: 'bbq', en: 'Beef Boti Plate', ur: 'بیف بوٹی پلیٹ', price: 440 },
+      { id: 'bbq-15', cat: 'bbq', en: 'Malai Boti Plate', ur: 'ملائی بوٹی', price: 460 },
+      { id: 'bbq-16', cat: 'bbq', en: 'Beef Bihari Boti Plate', ur: 'بیف بہاری بوٹی پلیٹ', price: 460 },
+      { id: 'bbq-17', cat: 'bbq', en: 'Beef Seekh Kabab', ur: 'بیف سیخ کباب', price: 400 },
+      { id: 'bbq-18', cat: 'bbq', en: 'Beef Gola Kabab', ur: 'بیف گولا کباب', price: 430 },
+      { id: 'bbq-19', cat: 'bbq', en: 'Reshmi Kabab', ur: 'ریشمی کباب', price: 440 },
+      { id: 'bbq-20', cat: 'bbq', en: 'Turkish Kabab', ur: 'ترکش کباب', price: 540 },
+      { id: 'bbq-21', cat: 'bbq', en: 'Angara Kabab', ur: 'انگارا کباب', price: 600 },
+      { id: 'bbq-22', cat: 'bbq', en: 'Special Chapli Kabab', ur: 'اسپیشل چپلی کباب', variants: [{ label: 'Regular', price: 120 }, { label: '125g', price: 200 }, { label: '250g', price: 400 }] },
+
+      // FRY ITEMS & TANDOOR
+      { id: 'fr-1', cat: 'fry', en: 'Chicken Fry', ur: 'چکن فرائی', price: 420 },
+      { id: 'fr-2', cat: 'fry', en: 'Lemon Fry', ur: 'لیمن فرائی', price: 440 },
+      { id: 'fr-3', cat: 'fry', en: 'Chicken White Fry', ur: 'چکن وائٹ فرائی', price: 460 },
+      { id: 'fr-4', cat: 'fry', en: 'Maghaz Fry', ur: 'مغز فرائی', price: 460 },
+      { id: 'fr-5', cat: 'fry', en: 'Qeema Fry', ur: 'قیمہ فرائی', price: 380 },
+      { id: 'fr-6', cat: 'fry', en: 'Kaleji Fry', ur: 'کلیجی فرائی', price: 320 },
+      { id: 'fr-7', cat: 'fry', en: 'Daal Chana Fry', ur: 'دال چنا فرائی', price: 240 },
+      { id: 'fr-8', cat: 'fry', en: 'Daal Mash Fry', ur: 'دال ماش فرائی', price: 250 },
+      { id: 'fr-9', cat: 'fry', en: 'Anda Ghotala', ur: 'انڈہ گھوٹالہ', price: 250 },
+      { id: 'fr-10', cat: 'fry', en: 'Shami Kabab Ghotala', ur: 'شامی کباب گھوٹالہ', price: 260 },
+      { id: 'fr-11', cat: 'fry', en: 'Daal Chana Ghotala', ur: 'دال چنا گھوٹالہ', price: 280 },
+      { id: 'fr-12', cat: 'fry', en: 'Daal Mash Ghotala', ur: 'دال ماش گھوٹالہ', price: 280 },
+      { id: 'fr-13', cat: 'fry', en: 'Chana Plate', ur: 'چنا', price: 150 },
+      { id: 'fr-14', cat: 'fry', en: 'Shami Kabab (1 Pc)', ur: 'شامی کباب', price: 60 },
+      { id: 'fr-15', cat: 'fry', en: 'Chapati', ur: 'چپاتی', price: 20 },
+      { id: 'fr-16', cat: 'fry', en: 'Paratha', ur: 'پراٹھا', price: 60 },
+      { id: 'fr-17', cat: 'fry', en: 'Puri Paratha', ur: 'پوری پراٹھا', price: 60 },
+
+      // ROLLS & FRIES
+      { id: 'rl-1', cat: 'rolls', en: 'Shami Kabab Roll', ur: 'شامی کباب رول', price: 130 },
+      { id: 'rl-2', cat: 'rolls', en: 'Chicken Roll', ur: 'چکن رول', price: 180 },
+      { id: 'rl-3', cat: 'rolls', en: 'Chicken Mayo Roll', ur: 'چکن مایو رول', price: 220 },
+      { id: 'rl-4', cat: 'rolls', en: 'Chicken Cheese Roll', ur: 'چکن چیز رول', price: 230 },
+      { id: 'rl-5', cat: 'rolls', en: 'Chicken Bihari Roll', ur: 'چکن بہاری رول', price: 220 },
+      { id: 'rl-6', cat: 'rolls', en: 'Chicken Juicy Roll', ur: 'چکن جوسی رول', price: 210 },
+      { id: 'rl-7', cat: 'rolls', en: 'Chicken Malai Roll', ur: 'چکن ملائی رول', price: 210 },
+      { id: 'rl-8', cat: 'rolls', en: 'Chicken Malai Mayo Roll', ur: 'چکن ملائی مایو رول', price: 240 },
+      { id: 'rl-9', cat: 'rolls', en: 'Chicken Malai Cheese Roll', ur: 'چکن ملائی چیز رول', price: 270 },
+      { id: 'rl-10', cat: 'rolls', en: 'Beef Boti Roll', ur: 'بیف بوٹی رول', price: 190 },
+      { id: 'rl-11', cat: 'rolls', en: 'Beef Bihari Roll', ur: 'بیف بہاری رول', price: 240 },
+      { id: 'rl-12', cat: 'rolls', en: 'Beef Mayo Roll', ur: 'بیف مایو رول', price: 240 },
+      { id: 'rl-13', cat: 'rolls', en: 'Beef Cheese Roll', ur: 'بیف چیز رول', price: 250 },
+      { id: 'rl-14', cat: 'rolls', en: 'Beef Kabab Roll', ur: 'بیف کباب رول', price: 190 },
+      { id: 'rl-15', cat: 'rolls', en: 'Beef Seekh Kabab Mayo Roll', ur: 'بیف سیخ کباب مایو رول', price: 210 },
+      { id: 'rl-16', cat: 'rolls', en: 'Beef Seekh Kabab Cheese Roll', ur: 'بیف سیخ کباب چیز رول', price: 260 },
+      { id: 'rl-17', cat: 'rolls', en: 'Reshmi Kabab Roll', ur: 'ریشمی کباب رول', price: 190 },
+      { id: 'rl-18', cat: 'rolls', en: 'Reshmi Kabab Mayo Roll', ur: 'ریشمی کباب مایو رول', price: 230 },
+      { id: 'rl-19', cat: 'rolls', en: 'Crispy Zinger Roll', ur: 'کرسپی زنگر رول', price: 250 },
+      { id: 'rl-20', cat: 'rolls', en: 'Crispy Zinger Cheese Roll', ur: 'کرسپی زنگر چیز رول', price: 320 },
+      { id: 'rl-21', cat: 'rolls', en: 'Twister Roll', ur: 'ٹوسٹر رول', price: 430 },
+      { id: 'rl-22', cat: 'rolls', en: 'Special Chicken Fajita Pizza Roll', ur: 'چکن فجیتا پیزا رول', price: 300 },
+      { id: 'rl-23', cat: 'rolls', en: 'Special Chicken Creamy Pizza Roll', ur: 'چکن کریمی پیزا رول', price: 300 },
+      { id: 'rl-24', cat: 'rolls', en: 'Special Chicken Sriracha Pizza Roll', ur: 'چکن سراچہ پیزا رول', price: 300 },
+      { id: 'rl-25', cat: 'rolls', en: 'Special Chicken Mexican Pizza Roll', ur: 'چکن میکسیکن پیزا رول', price: 300 },
+      { id: 'friz-1', cat: 'rolls', en: 'Regular Fries', ur: 'ریگولر فرائز', price: 150 },
+      { id: 'friz-2', cat: 'rolls', en: 'Masala Fries', ur: 'مصالحہ فرائز', price: 180 },
+      { id: 'friz-3', cat: 'rolls', en: 'Mayo Fries', ur: 'مایو فرائز', price: 260 },
+      { id: 'friz-4', cat: 'rolls', en: 'Mayo Masala Fries', ur: 'مایو مصالحہ فرائز', price: 260 },
+      { id: 'friz-5', cat: 'rolls', en: 'Loaded Fries', ur: 'لوڈڈ فرائز', price: 420 },
+      { id: 'friz-6', cat: 'rolls', en: 'Special Pizza Fries', ur: 'پیزا فرائز', variants: [{ label: 'Regular', price: 360 }, { label: 'Large', price: 520 }] },
+      { id: 'friz-7', cat: 'rolls', en: 'Chicken Pizza Fries Mexican', ur: 'چکن پیزا فرائز میکسیکن', variants: [{ label: 'Regular', price: 420 }, { label: 'Large', price: 560 }] },
+      { id: 'friz-8', cat: 'rolls', en: 'Lava Pizza Fries', ur: 'لاوا پیزا فرائز', variants: [{ label: 'Regular', price: 520 }, { label: 'Large', price: 620 }] },
+
+      // RICE, CHAI, ICE CREAM & EXTRAS
+      { id: 'rc-1', cat: 'rice_sweets', en: 'Chicken Biryani (Pao)', ur: 'چکن بریانی (پاؤ)', price: 150 },
+      { id: 'rc-2', cat: 'rice_sweets', en: 'Beef Pulao (Pao)', ur: 'بیف پلاؤ (پاؤ)', price: 200 },
+      { id: 'rc-3', cat: 'rice_sweets', en: 'Sada Rice (Pao)', ur: 'سادہ چاول (پاؤ)', price: 100 },
+      { id: 'rc-4', cat: 'rice_sweets', en: 'Doodh Patti Chai', ur: 'دودھ پتی چائے', variants: [{ label: 'Half / Regular', price: 70 }, { label: 'Full Cup', price: 90 }] },
+      { id: 'rc-5', cat: 'rice_sweets', en: 'Special Badami Chai', ur: 'اسپیشل بادامی چائے', price: 150 },
+      { id: 'rc-6', cat: 'rice_sweets', en: 'Kashmiri Chai', ur: 'کشمیری چائے', price: 130 },
+      { id: 'rc-7', cat: 'rice_sweets', en: 'Green Tea', ur: 'گرین ٹی', price: 80 },
+      { id: 'rc-8', cat: 'rice_sweets', en: 'Ice Cream Single Scoop', ur: 'آئس کریم سنگل اسکوپ', price: 120 },
+      { id: 'rc-9', cat: 'rice_sweets', en: 'Ice Cream Double Scoop', ur: 'آئس کریم ڈبل اسکوپ', price: 220 },
+      { id: 'rc-10', cat: 'rice_sweets', en: 'Ice Cream Family Pack (6 Scoop)', ur: 'آئس کریم فیملی پیک (6 اسکوپ)', price: 650 },
+      { id: 'rc-11', cat: 'rice_sweets', en: 'Special Lab-e-Shireen (1 Cup)', ur: 'اسپیشل لب شیریں (1 کپ)', price: 250 },
+      { id: 'rc-12', cat: 'rice_sweets', en: 'Fresh Salad', ur: 'سلاد', price: 100 },
+      { id: 'rc-13', cat: 'rice_sweets', en: 'Mint Raita', ur: 'رائتہ', price: 50 },
+      { id: 'rc-14', cat: 'rice_sweets', en: 'Cold Drink', ur: 'کولڈ ڈرنک', variants: [{ label: 'Regular', price: 80 }, { label: '300ml', price: 100 }, { label: '500ml', price: 130 }, { label: '1 Liter', price: 180 }, { label: '1.5 Liter', price: 230 }, { label: 'Jumbo', price: 280 }] }
+    ];
+
+    // ==========================================
+    // 3. STATE MANAGEMENT
+    // ==========================================
+    let langMode = 'both'; // 'both' | 'en' | 'ur'
+    let activeDealFilter = 'all';
+    let activeCategory = 'all';
+    let orderType = 'Home Delivery';
+    let selectedVariants = {}; // { itemId: variantIndex }
+    let cart = []; // [{ key, en, ur, variantLabel, price, qty }]
+
+    // ==========================================
+    // 4. LANGUAGE MODE SWITCHER
+    // ==========================================
+    function setLangMode(mode) {
+      langMode = mode;
+      ['both', 'en', 'ur'].forEach(m => {
+        const btn = document.getElementById(`btn-lang-${m}`);
+        if (m === mode) {
+          btn.className = 'px-2 sm:px-2.5 py-1.5 rounded-lg bg-gold-500 text-espresso-950 transition';
+        } else {
+          btn.className = 'px-2 sm:px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-white transition';
+        }
+      });
+      renderDeals();
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function formatBilingualTitle(en, ur, sizeClass = 'text-base') {
+      if (langMode === 'en') {
+        return `<span class="font-bold text-amber-50 ${sizeClass}">${en}</span>`;
+      }
+      if (langMode === 'ur') {
+        return `<span class="font-urdu-clean font-bold text-amber-50 ${sizeClass} block">${ur}</span>`;
+      }
+      return `
+        <span class="font-bold text-amber-50 ${sizeClass} block leading-snug">${en}</span>
+        <span class="font-urdu-clean text-gold-300/90 text-sm block">${ur}</span>
+      `;
+    }
+
+    // ==========================================
+    // 5. RENDER DEALS (01 - 18)
+    // ==========================================
+    function filterDeals(filter) {
+      activeDealFilter = filter;
+      ['all', 'fastfood', 'bbq'].forEach(tab => {
+        const btn = document.getElementById(`deal-tab-${tab}`);
+        if (tab === filter) {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 text-espresso-950 transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-espresso-800 text-stone-300 border border-gold-500/20 hover:border-gold-500/50 transition';
+        }
+      });
+      renderDeals();
+    }
+
+    function renderDeals() {
+      const grid = document.getElementById('dealsGrid');
+      const filtered = activeDealFilter === 'all'
+        ? BFC_DEALS
+        : BFC_DEALS.filter(d => d.type === activeDealFilter);
+
+      grid.innerHTML = filtered.map(deal => {
+        const badgeColor = deal.type === 'bbq' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-red-500/15 text-red-300 border-red-500/30';
+        const badgeText = deal.type === 'bbq' ? 'BBQ & Desi' : 'Fast Food';
+
+        let descHtml = '';
+        if (langMode === 'en') {
+          descHtml = `<p class="text-stone-300 text-sm leading-relaxed">${deal.en}</p>`;
+        } else if (langMode === 'ur') {
+          descHtml = `<p class="font-urdu-clean text-stone-200 text-sm">${deal.ur}</p>`;
+        } else {
+          descHtml = `
+            <p class="text-stone-200 text-sm leading-relaxed">${deal.en}</p>
+            <p class="font-urdu-clean text-stone-400 text-xs mt-1">${deal.ur}</p>
+          `;
+        }
+
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-lg bg-gold-500 text-espresso-950 font-extrabold text-xs tracking-wide">${deal.code}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-medium ${badgeColor}">${badgeText}</span>
+              </div>
+              ${descHtml}
+            </div>
+
+            <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] text-stone-400 block">Deal Price</span>
+                <span class="text-lg font-extrabold text-gold-400">Rs. ${deal.price.toLocaleString()}</span>
+              </div>
+              <button
+                onclick="addDirectItem('${deal.id}', '${deal.code}: ${deal.en.replace(/'/g, "\\'")}', '${deal.code}: ${deal.ur}', ${deal.price})"
+                class="px-4 py-2.5 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-espresso-950 border border-gold-500/35 font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Deal</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 6. RENDER CATEGORY TABS & MENU ITEMS
+    // ==========================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = MENU_CATEGORIES.map(cat => {
+        const isActive = cat.id === activeCategory;
+        const label = langMode === 'en' ? cat.en : langMode === 'ur' ? cat.ur : `${cat.en} • ${cat.ur}`;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+              isActive
+                ? 'bg-gold-500 text-espresso-950 border-gold-500 shadow-md shadow-gold-500/20'
+                : 'bg-espresso-800/90 text-stone-300 border-gold-500/20 hover:border-gold-500/50 hover:text-white'
+            }"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function clearSearch() {
+      document.getElementById('menuSearch').value = '';
+      renderMenu();
+    }
+
+    function selectVariant(itemId, idx) {
+      selectedVariants[itemId] = idx;
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const searchInput = document.getElementById('menuSearch');
+      const query = searchInput.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', query.length === 0);
+
+      const catObj = MENU_CATEGORIES.find(c => c.id === activeCategory);
+      document.getElementById('activeCategoryHeading').textContent =
+        langMode === 'ur' ? catObj.ur : langMode === 'en' ? catObj.en : `${catObj.en} (${catObj.ur})`;
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = activeCategory === 'all' || item.cat === activeCategory;
+        const matchesQuery = !query || item.en.toLowerCase().includes(query) || item.ur.includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      document.getElementById('menuCountBadge').textContent = `${filtered.length} items`;
+
+      const grid = document.getElementById('menuGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 glass-card rounded-2xl space-y-2">
+            <i class="fa-solid fa-utensils text-3xl text-gold-400/60"></i>
+            <p class="font-semibold text-amber-50">No matching items found</p>
+            <p class="text-xs text-stone-400">Try searching another keyword or reset category filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+        const activeIdx = selectedVariants[item.id] || 0;
+        const currentPrice = hasVariants ? item.variants[activeIdx].price : item.price;
+        const currentVariantLabel = hasVariants ? item.variants[activeIdx].label : '';
+
+        const variantSelectorHtml = hasVariants ? `
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${item.variants.map((v, idx) => `
+              <button
+                type="button"
+                onclick="selectVariant('${item.id}', ${idx})"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                  idx === activeIdx
+                    ? 'bg-gold-500/20 text-gold-300 border-gold-400'
+                    : 'bg-espresso-950/70 text-stone-400 border-stone-700 hover:border-stone-500'
+                }"
+              >
+                ${v.label} • Rs.${v.price}
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  ${formatBilingualTitle(item.en, item.ur, 'text-base')}
+                </div>
+                <span class="shrink-0 font-extrabold text-gold-400 text-base sm:text-lg">
+                  Rs. ${currentPrice.toLocaleString()}
+                </span>
+              </div>
+              ${variantSelectorHtml}
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-gold-500/10">
+              <span class="text-[11px] text-stone-400">
+                ${hasVariants ? `Selected: <strong class="text-stone-200">${currentVariantLabel}</strong>` : 'Freshly Made'}
+              </span>
+              <button
+                type="button"
+                onclick="addMenuItem('${item.id}')"
+                class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-espresso-950 font-bold text-xs transition flex items-center gap-1.5 shadow-sm active:scale-95"
+              >
+                <i class="fa-solid fa-plus"></i>
+                <span>Add to Order</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 7. CART & WHATSAPP CHECKOUT LOGIC
+    // ==========================================
+    function addMenuItem(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+      const idx = selectedVariants[item.id] || 0;
+      const price = hasVariants ? item.variants[idx].price : item.price;
+      const variantLabel = hasVariants ? item.variants[idx].label : '';
+      const cartKey = hasVariants ? `${item.id}-${variantLabel}` : item.id;
+
+      addToCartState(cartKey, item.en, item.ur, variantLabel, price);
+    }
+
+    function addDirectItem(key, enName, urName, price) {
+      addToCartState(key, enName, urName, '', price);
+    }
+
+    function addToCartState(key, en, ur, variantLabel, price) {
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key, en, ur, variantLabel, price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added: ${en}${variantLabel ? ` (${variantLabel})` : ''}`);
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('navCartCount').textContent = totalItems;
+      document.getElementById('footerItemCount').textContent = totalItems;
+      document.getElementById('cartSubtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+
+      // Mobile bottom bar
+      const mobileBar = document.getElementById('mobileCartBar');
+      document.getElementById('mobileBarCount').textContent = totalItems;
+      document.getElementById('mobileBarTotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+      if (totalItems > 0) {
+        mobileBar.classList.remove('translate-y-24');
+      } else {
+        mobileBar.classList.add('translate-y-24');
+      }
+
+      const emptyState = document.getElementById('cartEmptyState');
+      const itemsList = document.getElementById('cartItemsList');
+      const checkoutForm = document.getElementById('checkoutFormSection');
+      const cartFooter = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        emptyState.classList.remove('hidden');
+        itemsList.innerHTML = '';
+        checkoutForm.classList.add('hidden');
+        cartFooter.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      checkoutForm.classList.remove('hidden');
+      cartFooter.classList.remove('hidden');
+
+      itemsList.innerHTML = cart.map(item => `
+        <div class="bg-espresso-950/90 border border-gold-500/20 rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-amber-50 truncate">${item.en} ${item.variantLabel ? `<span class="text-gold-400 text-xs">(${item.variantLabel})</span>` : ''}</p>
+            <p class="font-urdu-clean text-xs text-stone-400 truncate">${item.ur}</p>
+            <p class="text-xs font-semibold text-gold-400 mt-0.5">Rs. ${(item.price * item.qty).toLocaleString()}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 bg-espresso-800 rounded-lg p-1 border border-gold-500/20">
+            <button onclick="changeQty('${item.key}', -1)" class="w-7 h-7 rounded-md bg-espresso-950 hover:bg-red-500/20 text-stone-300 hover:text-red-300 text-xs font-bold flex items-center justify-center">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span class="text-xs font-extrabold text-amber-50 w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.key}', 1)" class="w-7 h-7 rounded-md bg-espresso-950 hover:bg-gold-500/20 text-stone-300 hover:text-gold-300 text-xs font-bold flex items-center justify-center">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      overlay.classList.toggle('hidden', !open);
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      const btnDel = document.getElementById('type-delivery');
+      const btnTak = document.getElementById('type-takeaway');
+      const addrWrap = document.getElementById('addressFieldWrapper');
+
+      if (type === 'Home Delivery') {
+        btnDel.className = 'py-2 rounded-lg text-xs font-bold bg-gold-500 text-espresso-950 transition';
+        btnTak.className = 'py-2 rounded-lg text-xs font-bold text-stone-300 transition';
+        addrWrap.classList.remove('hidden');
+      } else {
+        btnTak.className = 'py-2 rounded-lg text-xs font-bold bg-gold-500 text-espresso-950 transition';
+        btnDel.className = 'py-2 rounded-lg text-xs font-bold text-stone-300 transition';
+        addrWrap.classList.add('hidden');
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!name || !phone) {
+        showToast('Please enter your Name and Mobile Number');
+        return;
+      }
+      if (orderType === 'Home Delivery' && !address) {
+        showToast('Please enter your Delivery Address');
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const itemLines = cart.map((item, idx) =>
+        `${idx + 1}. ${item.en}${item.variantLabel ? ` (${item.variantLabel})` : ''} x${item.qty} = Rs. ${(item.price * item.qty).toLocaleString()}`
+      ).join('\n');
+
+      const receiptText =
+`*NEW ORDER — BFC (BHOLO FOOD CENTER)*
+--------------------------------
+*Customer:* ${name}
+*Phone:* ${phone}
+*Order Type:* ${orderType}
+${orderType === 'Home Delivery' ? `*Address:* ${address}\n` : ''}*Payment:* Cash on Delivery
+--------------------------------
+*ORDER ITEMS:*
+${itemLines}
+--------------------------------
+*TOTAL BILL:* Rs. ${subtotal.toLocaleString()}
+${notes ? `*Note:* ${notes}\n` : ''}
+Sent via BFC Online Menu (Korangi 5, Karachi)`;
+
+      const waUrl = `https://wa.me/923177722667?text=${encodeURIComponent(receiptText)}`;
+
+      // Show receipt confirmation modal & open WhatsApp
+      document.getElementById('receiptPreviewText').textContent = receiptText;
+      document.getElementById('reopenWhatsappLink').href = waUrl;
+      toggleCart(false);
+      document.getElementById('receiptModal').classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 8. TABLE BOOKING WHATSAPP SUBMISSION
+    // ==========================================
+    function submitTableBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const guests = document.getElementById('bookGuests').value;
+      const date = document.getElementById('bookDate').value;
+      const time = document.getElementById('bookTime').value;
+      const notes = document.getElementById('bookNotes').value.trim();
+
+      const msg =
+`*TABLE RESERVATION — BFC (BHOLO FOOD CENTER)*
+--------------------------------
+*Name:* ${name}
+*Phone:* ${phone}
+*Guests:* ${guests}
+*Date:* ${date}
+*Time:* ${time}
+${notes ? `*Notes:* ${notes}\n` : ''}--------------------------------
+Location: J Area, Korangi 5, Near Memon Institute, Karachi`;
+
+      const waUrl = `https://wa.me/923177722667?text=${encodeURIComponent(msg)}`;
+      showToast('Opening WhatsApp to confirm table booking...');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==========================================
+    // 9. TOAST HELPER & INITIALIZATION
+    // ==========================================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default date for table booking to today
+      const dateInput = document.getElementById('bookDate');
+      if (dateInput) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+      renderDeals();
+      renderCategoryTabs();
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
+```
